@@ -378,7 +378,6 @@ proxy-groups:
   - {name: 🪟 Microsoft, type: select, proxies: [🎯 直连, 🧭 节点选择]}
   - {name: 🍎 Apple, type: select, proxies: [🎯 直连, 🧭 节点选择]}
   - {name: 🕳️ 漏网之鱼, type: select, proxies: [🎯 直连, 🧭 节点选择]}
-  - {name: 🎯 直连, type: select, proxies: [直连, 🧭 节点选择]}
   - {
       name: 🇸🇬♻️ 狮城自动,
       type: url-test,
@@ -415,6 +414,7 @@ proxy-groups:
       interval: 300,
       filter: "(?i)(美国|美西|美东|us|united ?states|america|🇺🇸)",
     }
+  - {name: 🎯 直连, type: select, proxies: [直连, 🧭 节点选择]}
 # 规则匹配
 # 此规则部分没有做防泄露处理，因为弊严重大于利！
 rules:
