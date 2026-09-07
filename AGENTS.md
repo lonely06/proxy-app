@@ -6,7 +6,6 @@ Scope: this file applies to the whole repository.
 
 - This repo stores personal proxy rules and client profiles.
 - `profiles/mihomo.yaml` is the primary maintained config for mihomo-based clients such as OpenClash, Clash Verge Rev, and FlClash.
-- `profiles/shadowrocket.conf` is a simplified Shadowrocket profile derived from the mihomo config.
 - `profiles/loon.conf` is the maintained Loon profile derived from the mihomo routing model while preserving Loon scripts and plugins.
 - `scripts/` holds the Loon-used scripts and `myCookie.conf` vendored from lonely06/Quanx; keep this tree lean and do not add unused scripts.
 - `sub-store/` holds Sub-Store collection scripts. Do not mix them into Loon `scripts/`.
@@ -16,9 +15,12 @@ Scope: this file applies to the whole repository.
 ## Editing rules
 
 - Preserve existing group names, emoji labels, and rule order unless a coordinated rename is required.
+- Keep `🧭 节点选择` first in business groups such as `🚀 默认代理` and `💬 社交平台`. Do not put it first in `🎯 直连` or `🕳️ 漏网之鱼`.
+- Define `🧭 节点选择` and `🌐 全部节点` at the top of `proxy-groups` so they appear first in the client UI.
+- Keep `🪟 Microsoft`, `🍎 Apple`, `🎯 直连`, and `🕳️ 漏网之鱼` as `直连` then `🧭 节点选择` only.
 - Keep `rules/direct.list` for destinations that should be forced direct.
 - Keep `rules/proxy.list` for destinations that should be forced through proxy.
-- When a destination changes, check every maintained profile that duplicates logic or names, especially `profiles/mihomo.yaml` and `profiles/shadowrocket.conf`.
+- When a destination changes, check every maintained profile that duplicates logic or names, especially `profiles/mihomo.yaml` and `profiles/loon.conf`.
 - For Loon changes, keep `Remote Rule` targets and plugin `policy=` values aligned with existing policy group names.
 - Keep rules as small as practical. Start with the narrowest useful match and avoid unnecessary complexity.
 - Do not change remote rule URLs or provider sources unless the user asked for it.
@@ -51,7 +53,6 @@ Scope: this file applies to the whole repository.
 ## File-specific notes
 
 - `profiles/mihomo.yaml`: primary profile; preserve YAML syntax, strategy group names, DNS policy links, and rule-provider references.
-- `profiles/shadowrocket.conf`: preserve Shadowrocket syntax, section layout, and simplified group structure.
 - `profiles/loon.conf`: preserve Loon section layout, strategy group names, Remote Filter usage, Remote Rule policy targets, scripts, remote scripts, plugins, and MITM entries. Keep `[Script]` cron `script-path` URLs and the Script-Hub `myCookie.conf` plugin URL aligned with `scripts/` in this repo.
 - `scripts/myCookie.conf`: keep enabled script URLs pointed at this repo's `scripts/` raw paths; keep the file lean and do not add commented unused rules back unless the user asks.
 - `sub-store/flow-alert.js`: keep Bark URL format declared in-script; keep usage and expiry alerts on separate cooldowns; do not hardcode collection tags; do not put device keys in the repo.
@@ -62,7 +63,7 @@ Scope: this file applies to the whole repository.
 
 ## Validation
 
-- Check syntax after edits: YAML for mihomo, INI-like syntax for Shadowrocket, plain text for rule lists.
+- Check syntax after edits: YAML for mihomo, INI-like syntax for Loon, plain text for rule lists.
 - Verify that renamed groups or rule keys still match every reference in the repo.
 - Search the tree before finishing if a change touches shared names, URLs, rule-provider keys, or strategy group names.
 
@@ -86,7 +87,7 @@ Scope: this file applies to the whole repository.
 Example:
 
 ```text
-- 优化 Shadowrocket 策略组与 GitHub 分流
+- 优化 Loon 策略组与 GitHub 分流
   1. 将策略组命名调整为与 mihomo.yaml 一致的图标风格
   2. 新增 👨🏿‍💻 GitHub 独立策略组并改写 GitHub 规则目标
   3. 保留 direct/proxy 规则集顺序和 GEOIP CN 直连兜底

@@ -1,11 +1,10 @@
 # proxy-app
 
-个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Shadowrocket 和 Loon 移动端配置。
+个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Loon 移动端配置。
 
 ## 仓库结构
 
 - `profiles/mihomo.yaml`：主力 mihomo 配置，适用于 OpenClash、Clash Verge Rev、FlClash 等 mihomo 内核客户端。
-- `profiles/shadowrocket.conf`：Shadowrocket 基础配置，基于主力 mihomo 配置做了简化适配。
 - `profiles/loon.conf`：Loon 主配置，参考 mihomo 分流和 DNS 思路，保留常用脚本 / 插件入口。
 - `scripts/`：Loon 使用的本地脚本与 `myCookie.conf`，原先来自 lonely06/Quanx 的远程脚本现已放到本仓库。
 - `sub-store/`：Sub-Store 组合订阅脚本，与 Loon `scripts/` 分开维护。
@@ -22,7 +21,6 @@
   - FlClash
 - Mobile
   - FlClash
-  - Shadowrocket
   - Loon
 
 ## mihomo 配置要点
@@ -41,20 +39,21 @@
 主配置当前按以下方向组织策略：
 
 - `🚀 默认代理`：通用代理出口。
+- `🧭 节点选择`：统一选择地区自动组和全部节点，放在默认代理、社交平台等业务组第一项。
 - `🤖 AI`：AI / ChatGPT / Claude / Gemini 等相关服务。
 - `👨🏿‍💻 GitHub`：GitHub 相关服务。
 - `💬 社交平台`：Telegram、Twitter / X、Discord 等。
 - `🛠️ 开发服务`：Docker、npm / npmjs、PyPI / python 等开发生态。
 - `💰 加密货币`：Binance、OKX、Bybit、TradingView 等加密货币与行情服务。
-- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组。
-- `🎯 直连`：国内和明确直连流量。
-- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量，默认优先直连。
+- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；这两组只保留直连和节点选择，默认直连。
+- `🎯 直连`：国内和明确直连流量；只保留直连和节点选择，默认直连。
+- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；只保留直连和节点选择，默认直连。
 
 ## Loon 配置要点
 
 `profiles/loon.conf` 是移动端 Loon 配置，核心策略组命名尽量与 mihomo 保持一致。使用前请先在 Loon 中导入机场订阅，配置内通过 `Remote Filter` 按节点名称筛选地区节点，不保存任何订阅 URL。
 
-Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿里 DoH 和腾讯 DoH，不能完全复刻 mihomo 的 `respect-rules` 和 `nameserver-policy`；通过 `real-ip` 让 `lone1.top` 及其子域名返回真实 IP。Shadowrocket 使用对应的 `always-real-ip` 设置。脚本、远程脚本和插件入口保留在 Loon 配置中；中青阅读 / 签到 / 看看赚和 `myCookie.conf` 现已改为引用本仓库 `scripts/`，不再依赖 lonely06/Quanx 远程脚本。已移除不再使用的猫眼本地脚本和对应 MITM hostname。
+Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿里 DoH 和腾讯 DoH，不能完全复刻 mihomo 的 `respect-rules` 和 `nameserver-policy`；通过 `real-ip` 让 `lone1.top` 及其子域名返回真实 IP。脚本、远程脚本和插件入口保留在 Loon 配置中；中青阅读 / 签到 / 看看赚和 `myCookie.conf` 现已改为引用本仓库 `scripts/`，不再依赖 lonely06/Quanx 远程脚本。已移除不再使用的猫眼本地脚本和对应 MITM hostname。
 
 订阅地址：
 
@@ -69,9 +68,6 @@ Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿�
   - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
   - [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set)
   - 主要使用 `.mrs` 格式规则集
-- Shadowrocket 补充规则：
-  - `QuixoticHeart/rule-set` 的 AI 与加密货币规则
-  - 少量手写 GitHub 核心域名
 - Loon 补充规则：
   - `blackmatrix7/ios_rule_script` 的 Loon 规则
   - `QuixoticHeart/rule-set` 的 AI 与加密货币规则
