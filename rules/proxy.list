@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,nstbrowser.io
 DOMAIN-SUFFIX,oapi.vip
 DOMAIN-SUFFIX,dedirock.com
 DOMAIN-SUFFIX,dian115.com
+DOMAIN-SUFFIX,cliproxy.io
 
 # 泄漏 / 指纹检测
 DOMAIN-SUFFIX,dnsleaktest.com
