@@ -47,13 +47,14 @@
 - `💰 加密货币`：Binance、OKX、Bybit、TradingView 等加密货币与行情服务。
 - `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；这两组只保留 `🎯 直连` 和节点选择，默认 `🎯 直连`。
 - `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；只保留 `🎯 直连` 和节点选择，默认 `🎯 直连`。
+- `🏠 Home`：Loon 专有，回家用；内层 `🏠 Home-自动` 是 `ssid` 组，家里 `LW` / `LW_5G` 走 `DIRECT`，其余 Wi-Fi 和蜂窝走本地 WireGuard 节点（占位名 `WireGuard-Home`）；外层 `select` 保留手动钉死。只承接 `192.168.2.0/24` 与 `*.fn.lone1.top`。
 - `🎯 直连`：国内和明确直连流量；只保留直连出口和节点选择，默认直连。放在策略组最后。
 
 ## Loon 配置要点
 
 `profiles/loon.conf` 是移动端 Loon 配置，核心策略组命名尽量与 mihomo 保持一致。使用前请先在 Loon 中导入机场订阅，配置内通过 `Remote Filter` 按节点名称筛选地区节点，不保存任何订阅 URL。
 
-Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿里 DoH 和腾讯 DoH，不能完全复刻 mihomo 的 `respect-rules` 和 `nameserver-policy`；通过 `real-ip` 让 `lone1.top` 及其子域名返回真实 IP。脚本、远程脚本和插件入口保留在 Loon 配置中；中青阅读 / 签到 / 看看赚和 `myCookie.conf` 现已改为引用本仓库 `scripts/`，不再依赖 lonely06/Quanx 远程脚本。已移除不再使用的猫眼本地脚本和对应 MITM hostname。
+Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿里 DoH 和腾讯 DoH，不能完全复刻 mihomo 的 `respect-rules` 和 `nameserver-policy`；通过 `real-ip` 让 `lone1.top` 及其子域名返回真实 IP。`[Host]` 把 `fn.lone1.top` 及其子域名固定解析到家里网关 `192.168.2.1`，配合 `IP-CIDR,192.168.2.0/24,🏠 Home` 走 WireGuard 回家；为此 `192.168.0.0/16` 已从 `skip-proxy` / `bypass-tun` 中移出，改由 `[Rule]` 统一判定（`192.168.2.0/24` 进隧道，其余私网仍直连）。脚本、远程脚本和插件入口保留在 Loon 配置中；中青阅读 / 签到 / 看看赚和 `myCookie.conf` 现已改为引用本仓库 `scripts/`，不再依赖 lonely06/Quanx 远程脚本。已移除不再使用的猫眼本地脚本和对应 MITM hostname。
 
 订阅地址：
 
