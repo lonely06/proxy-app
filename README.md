@@ -64,7 +64,7 @@ Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿�
 
 ## Quantumult X 配置要点
 
-`profiles/quantumultx.conf` 由 Loon 配置等价迁移：策略组命名、地区节点正则、自维护规则和远程规则来源与 Loon 版一致，远程规则改用 blackmatrix7 / QuixoticHeart 的 QuantumultX 版（该版没有 `Global_Domain.list`，只保留 `Global.list`）。使用前请先在 Quantumult X 中导入机场订阅，配置内通过 `server-tag-regex` 按节点名称筛选地区节点，不保存任何订阅 URL；自维护的 `rules/direct.list` / `rules/proxy.list` 是 `DOMAIN-SUFFIX` 格式，靠 `opt-parser=true` 资源解析器转换。Quantumult X 没有 `ssid` 策略组，`🏠 Home` 只能手动在本地 WireGuard 节点（占位名 `WireGuard-Home`）与 `direct` 之间切换；`[dns]` 用 `address=` 把 `fn.lone1.top` 及其子域名固定解析到 `192.168.2.1`。`scripts/myCookie.conf` 本身是 Quantumult X 重写格式，直接作为远程重写引用；京东比价只有 Loon 插件版，未迁移；墨鱼 ScriptHub 与官方 Script-Hub 功能重叠，默认关闭。
+`profiles/quantumultx.conf` 由 Loon 配置等价迁移：策略组命名、地区节点正则、自维护规则和远程规则来源与 Loon 版一致，远程规则改用 blackmatrix7 / QuixoticHeart 的 QuantumultX 版（该版没有 `Global_Domain.list`，只保留 `Global.list`）。机场订阅通过 Sub-Store 本地输出引用（`[server_remote]` 里的 `http://sub.store/download/机场?target=QX`，订阅需在 Sub-Store 里命名为「机场」），配置内通过 `server-tag-regex` 按节点名称筛选地区节点，不保存任何订阅 URL，配置保持关联状态更新也不会冲掉订阅；自维护的 `rules/direct.list` / `rules/proxy.list` 是 `DOMAIN-SUFFIX` 格式，靠 `opt-parser=true` 资源解析器转换。Quantumult X 没有 `ssid` 策略组，`🏠 Home` 只能手动在本地 WireGuard 节点（占位名 `WireGuard-Home`）与 `direct` 之间切换；`[dns]` 用 `address=` 把 `fn.lone1.top` 及其子域名固定解析到 `192.168.2.1`。`scripts/myCookie.conf` 本身是 Quantumult X 重写格式，直接作为远程重写引用；京东比价只有 Loon 插件版，未迁移；墨鱼 ScriptHub 与官方 Script-Hub 功能重叠，默认关闭。
 
 订阅地址：
 
