@@ -7,6 +7,7 @@ Scope: this file applies to the whole repository.
 - This repo stores personal proxy rules and client profiles.
 - `profiles/mihomo.yaml` is the primary maintained config for mihomo-based clients such as OpenClash, Clash Verge Rev, and FlClash.
 - `profiles/loon.conf` is the maintained Loon profile derived from the mihomo routing model while preserving Loon scripts and plugins.
+- `profiles/quantumultx.conf` is the Quantumult X profile migrated from `profiles/loon.conf`; keep group names, routing, scripts, and rewrite entries equivalent to the Loon profile.
 - `scripts/` holds the Loon-used scripts and `myCookie.conf` vendored from lonely06/Quanx; keep this tree lean and do not add unused scripts.
 - `sub-store/` holds Sub-Store collection scripts. Do not mix them into Loon `scripts/`.
 - `rules/direct.list` and `rules/proxy.list` are small self-maintained rule lists shared by profiles.
@@ -21,7 +22,7 @@ Scope: this file applies to the whole repository.
 - Keep `🪟 Microsoft`, `🍎 Apple`, and `🕳️ 漏网之鱼` as `🎯 直连` then `🧭 节点选择` only.
 - Keep `rules/direct.list` for destinations that should be forced direct.
 - Keep `rules/proxy.list` for destinations that should be forced through proxy.
-- When a destination changes, check every maintained profile that duplicates logic or names, especially `profiles/mihomo.yaml` and `profiles/loon.conf`.
+- When a destination changes, check every maintained profile that duplicates logic or names, especially `profiles/mihomo.yaml`, `profiles/loon.conf`, and `profiles/quantumultx.conf`.
 - For Loon changes, keep `Remote Rule` targets and plugin `policy=` values aligned with existing policy group names.
 - Keep rules as small as practical. Start with the narrowest useful match and avoid unnecessary complexity.
 - Do not change remote rule URLs or provider sources unless the user asked for it.
@@ -55,6 +56,7 @@ Scope: this file applies to the whole repository.
 
 - `profiles/mihomo.yaml`: primary profile; preserve YAML syntax, strategy group names, DNS policy links, and rule-provider references.
 - `profiles/loon.conf`: preserve Loon section layout, strategy group names, Remote Filter usage, Remote Rule policy targets, scripts, remote scripts, plugins, and MITM entries. Keep `[Script]` cron `script-path` URLs and the Script-Hub `myCookie.conf` plugin URL aligned with `scripts/` in this repo.
+- `profiles/quantumultx.conf`: preserve Quantumult X section layout and equivalence with `profiles/loon.conf` (group names, `force-policy=` targets, `server-tag-regex` filters, task cron URLs, rewrite entries). Quantumult X has no `ssid` policy; `🏠 Home` stays a manual static group. Self-maintained rule lists need `opt-parser=true`; blackmatrix7/QuixoticHeart QuantumultX lists use `opt-parser=false`.
 - `scripts/myCookie.conf`: keep enabled script URLs pointed at this repo's `scripts/` raw paths; keep the file lean and do not add commented unused rules back unless the user asks.
 - `sub-store/flow-alert.js`: keep Bark URL format declared in-script; keep usage and expiry alerts on separate cooldowns; do not hardcode collection tags; do not put device keys in the repo.
 - `rules/direct.list`: add only clear direct destinations.

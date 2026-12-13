@@ -1,11 +1,12 @@
 # proxy-app
 
-个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Loon 移动端配置。
+个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Loon / Quantumult X 移动端配置。
 
 ## 仓库结构
 
 - `profiles/mihomo.yaml`：主力 mihomo 配置，适用于 OpenClash、Clash Verge Rev、FlClash 等 mihomo 内核客户端。
 - `profiles/loon.conf`：Loon 主配置，参考 mihomo 分流和 DNS 思路，保留常用脚本 / 插件入口。
+- `profiles/quantumultx.conf`：Quantumult X 配置，由 `profiles/loon.conf` 等价迁移，策略组、分流、脚本与重写入口保持一致。
 - `scripts/`：Loon 使用的本地脚本与 `myCookie.conf`，原先来自 lonely06/Quanx 的远程脚本现已放到本仓库。
 - `sub-store/`：Sub-Store 组合订阅脚本，与 Loon `scripts/` 分开维护。
 - `rules/direct.list`：自维护直连规则，优先放明确需要直连的域名。
@@ -22,6 +23,7 @@
 - Mobile
   - FlClash
   - Loon
+  - Quantumult X
 
 ## mihomo 配置要点
 
@@ -59,6 +61,14 @@ Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿�
 订阅地址：
 
 - `https://raw.githubusercontent.com/lonely06/proxy-app/refs/heads/main/profiles/loon.conf`
+
+## Quantumult X 配置要点
+
+`profiles/quantumultx.conf` 由 Loon 配置等价迁移：策略组命名、地区节点正则、自维护规则和远程规则来源与 Loon 版一致，远程规则改用 blackmatrix7 / QuixoticHeart 的 QuantumultX 版（该版没有 `Global_Domain.list`，只保留 `Global.list`）。使用前请先在 Quantumult X 中导入机场订阅，配置内通过 `server-tag-regex` 按节点名称筛选地区节点，不保存任何订阅 URL；自维护的 `rules/direct.list` / `rules/proxy.list` 是 `DOMAIN-SUFFIX` 格式，靠 `opt-parser=true` 资源解析器转换。Quantumult X 没有 `ssid` 策略组，`🏠 Home` 只能手动在本地 WireGuard 节点（占位名 `WireGuard-Home`）与 `direct` 之间切换；`[dns]` 用 `address=` 把 `fn.lone1.top` 及其子域名固定解析到 `192.168.2.1`。`scripts/myCookie.conf` 本身是 Quantumult X 重写格式，直接作为远程重写引用；京东比价只有 Loon 插件版，未迁移；墨鱼 ScriptHub 与官方 Script-Hub 功能重叠，默认关闭。
+
+订阅地址：
+
+- `https://raw.githubusercontent.com/lonely06/proxy-app/refs/heads/main/profiles/quantumultx.conf`
 
 ## 规则来源
 
@@ -98,6 +108,6 @@ threshold=90&expireDays=7&cooldownHours=12&bark=https://api.day.app/<device_key>
 - 修改规则前，先判断是应该加入 `rules/direct.list` 还是 `rules/proxy.list`。
 - 泄漏检测、出口检测和浏览器指纹检测站点放入 `rules/proxy.list`，避免漏网默认直连影响测试结果。
 - 修改 `profiles/mihomo.yaml` 时，注意策略组名称、DNS policy 后缀和规则引用要保持一致。
-- 修改 `profiles/loon.conf` 时，注意策略组名称、`Remote Rule` 的 `policy=` 和插件里的 `policy=` 要保持一致。
+- 修改 `profiles/loon.conf` 时，注意策略组名称、`Remote Rule` 的 `policy=` 和插件里的 `policy=` 要保持一致；`profiles/quantumultx.conf` 与之等价，改分流时两边同步。
 - 不要为了“防泄露”盲目增加复杂规则；在满足使用需求的前提下，保持配置精简。
 - 新增客户端配置时，再同步更新本 README 和 `AGENTS.md`。
