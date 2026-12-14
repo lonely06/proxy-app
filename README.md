@@ -1,12 +1,11 @@
 # proxy-app
 
-个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Loon / Quantumult X 移动端配置。
+个人代理配置与规则仓库，当前以 mihomo / OpenClash 场景为主，同时保留 Loon 移动端配置。
 
 ## 仓库结构
 
 - `profiles/mihomo.yaml`：主力 mihomo 配置，适用于 OpenClash、Clash Verge Rev、FlClash 等 mihomo 内核客户端。
 - `profiles/loon.conf`：Loon 主配置，参考 mihomo 分流和 DNS 思路，保留常用脚本 / 插件入口。
-- `profiles/quantumultx.conf`：Quantumult X 配置，由 `profiles/loon.conf` 等价迁移，策略组、分流、脚本与重写入口保持一致。
 - `scripts/`：Loon 使用的本地脚本与 `myCookie.conf`，原先来自 lonely06/Quanx 的远程脚本现已放到本仓库。
 - `sub-store/`：Sub-Store 组合订阅脚本，与 Loon `scripts/` 分开维护。
 - `rules/direct.list`：自维护直连规则，优先放明确需要直连的域名。
@@ -23,7 +22,6 @@
 - Mobile
   - FlClash
   - Loon
-  - Quantumult X
 
 ## mihomo 配置要点
 
@@ -47,8 +45,8 @@
 - `💬 社交平台`：Telegram、Twitter / X、Discord 等。
 - `🛠️ 开发服务`：Docker、npm / npmjs、PyPI / python 等开发生态。
 - `💰 加密货币`：Binance、OKX、Bybit、TradingView 等加密货币与行情服务。
-- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；三份配置中这两组都带完整分组选项（节点选择、各地区自动、全部节点），默认仍为 `🎯 直连`。
-- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；三份配置中都带完整分组选项，默认仍为 `🎯 直连`。
+- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；两份配置中这两组都带完整分组选项（节点选择、各地区自动、全部节点），默认仍为 `🎯 直连`。
+- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；两份配置中都带完整分组选项，默认仍为 `🎯 直连`。
 - `🏠 Home`：Loon 专有，回家用；内层 `🏠 Home-自动` 是 `ssid` 组，家里 `LW` / `LW_5G` 走 `DIRECT`，其余 Wi-Fi 和蜂窝走本地 WireGuard 节点（占位名 `WireGuard-Home`）；外层 `select` 保留手动钉死。只承接 `192.168.2.0/24` 与 `*.fn.lone1.top`。
 - `🎯 直连`：国内和明确直连流量；只保留直连出口和节点选择，默认直连。放在策略组最后。
 
@@ -61,14 +59,6 @@ Loon 端 DNS 只能做近似适配：使用 `223.5.5.5`、`119.29.29.29`、阿�
 订阅地址：
 
 - `https://raw.githubusercontent.com/lonely06/proxy-app/refs/heads/main/profiles/loon.conf`
-
-## Quantumult X 配置要点
-
-`profiles/quantumultx.conf` 由 Loon 配置等价迁移：策略组命名、地区节点正则、自维护规则和远程规则来源与 Loon 版一致，远程规则改用 blackmatrix7 / QuixoticHeart 的 QuantumultX 版（该版没有 `Global_Domain.list`，只保留 `Global.list`）。机场订阅通过 Sub-Store 本地输出引用（`[server_remote]` 里的 `http://sub.store/download/机场?target=QX`，订阅需在 Sub-Store 里命名为「机场」），配置内通过 `server-tag-regex` 按节点名称筛选地区节点，不保存任何订阅 URL，配置保持关联状态更新也不会冲掉订阅；自维护的 `rules/direct.list` / `rules/proxy.list` 是 `DOMAIN-SUFFIX` 格式，靠 `opt-parser=true` 资源解析器转换。Quantumult X 不支持 WireGuard，也没有 `ssid` 策略组，Loon 版的 `🏠 Home` 回家分流（`WireGuard-Home`、`fn.lone1.top`、`192.168.2.0/24`）在 Quantumult X 版中整体移除，家里网段按私网直连处理。`scripts/myCookie.conf` 本身是 Quantumult X 重写格式，直接作为远程重写引用；京东比价只有 Loon 插件版，未迁移；墨鱼 ScriptHub 与官方 Script-Hub 功能重叠，默认关闭。
-
-订阅地址：
-
-- `https://raw.githubusercontent.com/lonely06/proxy-app/refs/heads/main/profiles/quantumultx.conf`
 
 ## 规则来源
 
@@ -108,6 +98,6 @@ threshold=90&expireDays=7&cooldownHours=12&bark=https://api.day.app/<device_key>
 - 修改规则前，先判断是应该加入 `rules/direct.list` 还是 `rules/proxy.list`。
 - 泄漏检测、出口检测和浏览器指纹检测站点放入 `rules/proxy.list`，避免漏网默认直连影响测试结果。
 - 修改 `profiles/mihomo.yaml` 时，注意策略组名称、DNS policy 后缀和规则引用要保持一致。
-- 修改 `profiles/loon.conf` 时，注意策略组名称、`Remote Rule` 的 `policy=` 和插件里的 `policy=` 要保持一致；`profiles/quantumultx.conf` 与之等价，改分流时两边同步。
+- 修改 `profiles/loon.conf` 时，注意策略组名称、`Remote Rule` 的 `policy=` 和插件里的 `policy=` 要保持一致。
 - 不要为了“防泄露”盲目增加复杂规则；在满足使用需求的前提下，保持配置精简。
 - 新增客户端配置时，再同步更新本 README 和 `AGENTS.md`。
