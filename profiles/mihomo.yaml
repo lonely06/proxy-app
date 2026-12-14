@@ -375,9 +375,48 @@ proxy-groups:
           🎯 直连,
         ],
     }
-  - {name: 🪟 Microsoft, type: select, proxies: [🎯 直连, 🧭 节点选择]}
-  - {name: 🍎 Apple, type: select, proxies: [🎯 直连, 🧭 节点选择]}
-  - {name: 🕳️ 漏网之鱼, type: select, proxies: [🎯 直连, 🧭 节点选择]}
+  - {
+      name: 🪟 Microsoft,
+      type: select,
+      proxies:
+        [
+          🎯 直连,
+          🧭 节点选择,
+          🇸🇬♻️ 狮城自动,
+          🇯🇵♻️ 日本自动,
+          🇭🇰♻️ 香港自动,
+          🇺🇲♻️ 美国自动,
+          🌐 全部节点,
+        ],
+    }
+  - {
+      name: 🍎 Apple,
+      type: select,
+      proxies:
+        [
+          🎯 直连,
+          🧭 节点选择,
+          🇸🇬♻️ 狮城自动,
+          🇯🇵♻️ 日本自动,
+          🇭🇰♻️ 香港自动,
+          🇺🇲♻️ 美国自动,
+          🌐 全部节点,
+        ],
+    }
+  - {
+      name: 🕳️ 漏网之鱼,
+      type: select,
+      proxies:
+        [
+          🎯 直连,
+          🧭 节点选择,
+          🇸🇬♻️ 狮城自动,
+          🇯🇵♻️ 日本自动,
+          🇭🇰♻️ 香港自动,
+          🇺🇲♻️ 美国自动,
+          🌐 全部节点,
+        ],
+    }
   - {
       name: 🇸🇬♻️ 狮城自动,
       type: url-test,

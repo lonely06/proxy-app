@@ -47,8 +47,8 @@
 - `💬 社交平台`：Telegram、Twitter / X、Discord 等。
 - `🛠️ 开发服务`：Docker、npm / npmjs、PyPI / python 等开发生态。
 - `💰 加密货币`：Binance、OKX、Bybit、TradingView 等加密货币与行情服务。
-- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；这两组只保留 `🎯 直连` 和节点选择，默认 `🎯 直连`。
-- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；只保留 `🎯 直连` 和节点选择，默认 `🎯 直连`。
+- `🪟 Microsoft`、`🍎 Apple`：常见系统与云服务，其中 OneDrive 归入 Microsoft 组；mihomo 中这两组带完整分组选项（节点选择、各地区自动、全部节点），默认仍为 `🎯 直连`；Loon/QX 中只保留 `🎯 直连` 和节点选择。
+- `🕳️ 漏网之鱼`：未命中前面规则的兜底流量；mihomo 中带完整分组选项，默认仍为 `🎯 直连`；Loon/QX 中只保留 `🎯 直连` 和节点选择。
 - `🏠 Home`：Loon 专有，回家用；内层 `🏠 Home-自动` 是 `ssid` 组，家里 `LW` / `LW_5G` 走 `DIRECT`，其余 Wi-Fi 和蜂窝走本地 WireGuard 节点（占位名 `WireGuard-Home`）；外层 `select` 保留手动钉死。只承接 `192.168.2.0/24` 与 `*.fn.lone1.top`。
 - `🎯 直连`：国内和明确直连流量；只保留直连出口和节点选择，默认直连。放在策略组最后。
 
