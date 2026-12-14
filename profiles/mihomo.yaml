@@ -598,7 +598,7 @@ rule-providers:
   apple_domain:
     {
       <<: *domain,
-      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs",
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs",
     }
   speedtest_domain:
     {
