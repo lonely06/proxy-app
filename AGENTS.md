@@ -19,7 +19,7 @@ Scope: this file applies to the whole repository.
 - Keep `🧭 节点选择` first in business groups such as `🚀 默认代理` and `💬 社交平台`. Do not put it first in `🎯 直连` or `🕳️ 漏网之鱼`.
 - Define `🧭 节点选择` and `🌐 全部节点` at the top of `proxy-groups` so they appear first in the client UI.
 - Keep `🎯 直连` as the leaf `直连` (mihomo) or `DIRECT` (Loon) then `🧭 节点选择` only, and put it last in `proxy-groups`.
-- In `profiles/mihomo.yaml`, `🪟 Microsoft`, `🍎 Apple`, and `🕳️ 漏网之鱼` carry the full business-group member list (`🎯 直连` first to keep the direct default, then `🧭 节点选择`, the regional auto groups, and `🌐 全部节点`). In `profiles/loon.conf` and `profiles/quantumultx.conf` they remain `🎯 直连` then `🧭 节点选择` only.
+- In all three profiles, `🪟 Microsoft`, `🍎 Apple`, and `🕳️ 漏网之鱼` carry the full business-group member list (`🎯 直连` first to keep the direct default, then `🧭 节点选择`, the regional auto groups, and `🌐 全部节点`).
 - Keep `rules/direct.list` for destinations that should be forced direct.
 - Keep `rules/proxy.list` for destinations that should be forced through proxy.
 - When a destination changes, check every maintained profile that duplicates logic or names, especially `profiles/mihomo.yaml`, `profiles/loon.conf`, and `profiles/quantumultx.conf`.
