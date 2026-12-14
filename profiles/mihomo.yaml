@@ -465,6 +465,7 @@ rules:
   - DOMAIN-SUFFIX,grok.com,𝕏 Grok
   - DOMAIN-SUFFIX,x.ai,𝕏 Grok
   - RULE-SET,ai,🤖 AI
+  - RULE-SET,apple_cn_domain,🎯 直连
   - RULE-SET,apple_domain,🍎 Apple
   - RULE-SET,telegram_domain,💬 社交平台
   - RULE-SET,twitter_domain,💬 社交平台
@@ -594,6 +595,11 @@ rule-providers:
     {
       <<: *domain,
       url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs",
+    }
+  apple_cn_domain:
+    {
+      <<: *domain,
+      url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs",
     }
   apple_domain:
     {
